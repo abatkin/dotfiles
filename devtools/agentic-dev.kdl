@@ -1,0 +1,51 @@
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    tab name="work" focus=true split_direction="vertical" {
+        pane focus=true size="50%"
+        pane command="sh" size="50%" {
+            args "-c" "if [ -n \"$AGENTIC_DEV_FILE\" ]; then exec nvim -- \"$AGENTIC_DEV_FILE\"; else exec nvim; fi"
+        }
+    }
+
+    tab name="claude" {
+        pane command="zsh" {
+            args "-lic" "exec env claude --resume"
+        }
+    }
+
+    tab name="codex" {
+        pane command="zsh" {
+            args "-lic" "exec env codex resume"
+        }
+    }
+}
+
+keybinds {
+    shared_except "locked" {
+        bind "Ctrl g" {
+            Run "sh" "-c" "exec \"$HOME/bin/zellij-prompt-compose\"" {
+                direction "Right"
+                close_on_exit true
+                name "prompt editor"
+            }
+        }
+        bind "Alt g" {
+            SwitchToMode "locked"
+        }
+    }
+    locked {
+        unbind "Ctrl g"
+        bind "Alt g" {
+            SwitchToMode "normal"
+        }
+    }
+}
