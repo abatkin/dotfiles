@@ -95,10 +95,7 @@ dest = "~/.config/atuin/config.toml"
 type = "edit-config"
 id = "atuin-settings"
 dest = "~/.config/atuin/config.toml"
-
-[[actions.values]]
-path = ["ai", "enabled"]
-value = false
+values = [{ path = ["ai", "enabled"], value = false }]
 
 [[actions]]
 type = "copy"
@@ -119,14 +116,10 @@ dest = "~/.claude/statusline-command.sh"
 type = "edit-config"
 id = "claude-settings"
 dest = "~/.claude/settings.json"
-
-[[actions.values]]
-path = ["statusLine", "type"]
-value = "command"
-
-[[actions.values]]
-path = ["statusLine", "command"]
-value = "bash ~/.claude/statusline-command.sh"
+values = [
+  { path = ["statusLine", "type"], value = "command" },
+  { path = ["statusLine", "command"], value = "bash ~/.claude/statusline-command.sh" },
+]
 
 
 ## Mise
