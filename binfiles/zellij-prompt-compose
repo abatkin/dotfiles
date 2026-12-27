@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+prompt_file=$(mktemp "${TMPDIR:-/tmp}/zellij-prompt.XXXXXX")
+trap 'rm -f "$prompt_file"' EXIT
+
+nvim "$prompt_file"
+
+if [[ -s "$prompt_file" ]]; then
+    prompt=$(<"$prompt_file")
+
+    # The editor pane was opened to the right of the CLI pane.
+    zellij action move-focus left
+    zellij action paste -- "$prompt"
+fi
+

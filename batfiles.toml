@@ -1,0 +1,198 @@
+[remotes.mise]
+type = "file"
+release = "jdx/mise"
+executable = true
+
+## ZSH
+[[actions]]
+type = "git-clone"
+id = "zsh-omz"
+source = "https://github.com/robbyrussell/oh-my-zsh.git"
+dest = "~/.oh-my-zsh"
+group = "zsh"
+
+[[actions]]
+type = "symlink-dir"
+id = "zsh-custom"
+source-dir = "oh-my-zsh"
+dest-dir = "~/.oh-my-zsh/custom"
+group = "zsh"
+
+[[actions]]
+type = "git-clone-list"
+id = "zsh-plugin-bundles"
+source = "zsh-bundles.txt"
+dest-dir = "~/.oh-my-zsh/custom/plugins"
+group = "zsh"
+
+
+## VIM
+[[actions]]
+type = "fetch-file"
+id = "vim-pathogen"
+source = "https://raw.githubusercontent.com/tpope/vim-pathogen/master/autoload/pathogen.vim"
+dest = "~/.vim/autoload/pathogen.vim"
+group = "vim"
+
+[[actions]]
+type = "symlink"
+id = "vim-after"
+source = "vim/after"
+dest = "~/.vim/after"
+group = "vim"
+
+[[actions]]
+type = "git-clone-list"
+id = "vim-bundles"
+source = "vim/bundles.txt"
+dest-dir = ".vim/bundle"
+group = "vim"
+
+
+## Regular dotfiles
+[[actions]]
+type = "symlink-dir"
+id = "dotfiles"
+source-dir = "files"
+dest-dir = "~"
+dot-prefix = true
+
+[[actions]]
+type = "symlink-dir"
+id = "binfiles"
+source-dir = "binfiles"
+dest-dir = "~/bin"
+
+
+## Configs
+[[actions]]
+type = "symlink"
+id = "kitty"
+source = "confs/kitty.conf"
+dest = "~/.config/kitty/kitty.conf"
+group = "gui"
+
+[[actions]]
+type = "symlink"
+id = "starship"
+source = "confs/starship.toml"
+dest = "~/.config/starship.toml"
+
+[[actions]]
+type = "symlink"
+id = "rofi"
+source = "confs/config.rasi"
+dest = "~/.config/rofi/config.rasi"
+group = "gui"
+
+[[actions]]
+type = "copy"
+id = "atuin"
+source = "confs/atuin.toml"
+dest = "~/.config/atuin/config.toml"
+
+[[actions]]
+type = "edit-config"
+id = "atuin-settings"
+dest = "~/.config/atuin/config.toml"
+
+[[actions.values]]
+path = ["ai", "enabled"]
+value = false
+
+[[actions]]
+type = "copy"
+id = "rofi-launcher"
+source = "confs/launch-entries.ini"
+dest = "~/.config/launch-entries.ini"
+group = "gui"
+
+
+## Claude Code
+[[actions]]
+type = "symlink"
+id = "claude-statusline"
+source = "confs/statusline-command.sh"
+dest = "~/.claude/statusline-command.sh"
+
+[[actions]]
+type = "edit-config"
+id = "claude-settings"
+dest = "~/.claude/settings.json"
+
+[[actions.values]]
+path = ["statusLine", "type"]
+value = "command"
+
+[[actions.values]]
+path = ["statusLine", "command"]
+value = "bash ~/.claude/statusline-command.sh"
+
+
+## Mise
+[[actions]]
+type = "symlink"
+id = "install-mise"
+source = "@mise"
+dest = "~/.local/bin/mise"
+
+[[actions]]
+type = "symlink"
+id = "mise-apps"
+source = "confs/mise/default-apps.toml"
+dest = "~/.config/mise/conf.d/default-apps.toml"
+
+[[actions]]
+type = "symlink"
+id = "mise-settings"
+source = "confs/mise/default-settings.toml"
+dest = "~/.config/mise/conf.d/default-settings.toml"
+
+[[actions]]
+type = "copy"
+id = "mise-config"
+source = "confs/mise/empty-config.toml"
+dest = "~/.config/mise/config.toml"
+
+
+## nvim
+[[actions]]
+type = "create-dir"
+id = "nvim-local-config"
+dest = "~/.config/nvim-local/lua/config"
+group = "nvim"
+
+[[actions]]
+type = "create-dir"
+id = "nvim-local-plugins"
+dest = "~/.config/nvim-local/lua/plugins"
+group = "nvim"
+
+[[actions]]
+type = "symlink"
+id = "nvim-init"
+source = "nvim/init.lua"
+dest = "~/.config/nvim/init.lua"
+group = "nvim"
+
+[[actions]]
+type = "symlink-dir"
+id = "nvim-config"
+source-dir = "nvim/lua/config"
+dest-dir = "~/.config/nvim/lua/config"
+group = "nvim"
+
+[[actions]]
+type = "symlink-dir"
+id = "nvim-plugins"
+source-dir = "nvim/lua/plugins"
+dest-dir = "~/.config/nvim/lua/plugins"
+group = "nvim"
+
+[[actions]]
+type = "copy"
+id = "lazyvim-init"
+source = "nvim/lazyvim.json"
+dest = "~/.config/nvim/lazyvim.json"
+group = "nvim"
+

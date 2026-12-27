@@ -1,5 +1,6 @@
 *.swp
 
 nvim/lazy-lock.json
-nvim/lazyvim.json
 
+# batfiles remotes
+remotes/

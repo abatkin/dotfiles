@@ -8,7 +8,6 @@ https://github.com/bitc/vim-bad-whitespace.git
 https://github.com/vim-airline/vim-airline
 https://github.com/tpope/vim-vividchalk.git
 https://github.com/rphillips/vim-zoomwin.git
-https://github.com/Valloric/YouCompleteMe.git
 https://github.com/scrooloose/syntastic.git
 https://github.com/mihaifm/bck.git
 https://github.com/jeetsukumaran/vim-buffergator.git
